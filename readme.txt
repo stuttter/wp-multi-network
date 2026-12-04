@@ -9,7 +9,7 @@ Tags:              network, sites, domains, global, admin
 Requires PHP:      7.4
 Requires at least: 6.4
 Tested up to:      7.2
-Stable tag:        3.2.0
+Stable tag:        3.2.1
 
 A WordPress plugin that provides a network management interface for global multisite administrators.
 
@@ -127,6 +127,9 @@ please follow the steps in https://paulund.co.uk/wordpress-multisite-nested-path
 Not much to talk about really. Check the code for details!
 
 == Changelog ==
+
+= 3.2.1 =
+* Declare compatibility with WordPress 7.2.
 
 = 3.2.0 =
 * Add the guarded `wp wp-multi-network repair-uploads` command for detecting and repairing doubled multisite upload paths.
