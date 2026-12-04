@@ -17,7 +17,7 @@
  * Network:           true
  * Requires at least: 6.4
  * Requires PHP:      7.4
- * Tested up to:      7.1
+ * Tested up to:      7.2
  * Version:           3.2.0
  */
 
