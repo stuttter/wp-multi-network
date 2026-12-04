@@ -8,7 +8,7 @@ Contributors:      johnjamesjacoby, flixos90, rmccue, spacedmonkey
 Tags:              network, sites, domains, global, admin
 Requires PHP:      7.4
 Requires at least: 6.4
-Tested up to:      7.1
+Tested up to:      7.2
 Stable tag:        3.2.0
 
 A WordPress plugin that provides a network management interface for global multisite administrators.
