@@ -435,7 +435,7 @@ class WP_MS_Networks_Admin {
 	 * @return void
 	 */
 	public function network_admin_menu() {
-		$page = add_menu_page( esc_html__( 'Networks', 'wp-multi-network' ), esc_html__( 'Networks', 'wp-multi-network' ), 'manage_networks', 'networks', array( $this, 'route_pages' ), 'dashicons-networking', -1 );
+		$page = add_menu_page( esc_html__( 'Networks', 'wp-multi-network' ), esc_html__( 'Networks', 'wp-multi-network' ), 'manage_networks', 'networks', array( $this, 'route_pages' ), wpmn_get_menu_icon(), -1 );
 
 		add_submenu_page( 'networks', esc_html__( 'All Networks', 'wp-multi-network' ), esc_html__( 'All Networks', 'wp-multi-network' ), 'list_networks', 'networks', array( $this, 'route_pages' ) );
 		$add_page = add_submenu_page( 'networks', esc_html__( 'Add Network', 'wp-multi-network' ), esc_html__( 'Add Network', 'wp-multi-network' ), 'create_networks', 'add-new-network', array( $this, 'page_edit_network' ) );
