@@ -9,6 +9,56 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Register the plugin's admin icons.
+ *
+ * @since 3.3.0
+ * @return void
+ */
+function wpmn_register_icons() {
+	if (
+		! function_exists( 'wp_is_valid_icon_name' ) ||
+		! function_exists( 'wp_register_icon_collection' ) ||
+		! function_exists( 'wp_register_icon' )
+	) {
+		return;
+	}
+
+	wp_register_icon_collection(
+		'wp-multi-network',
+		array(
+			'label'       => __( 'WP Multi-Network', 'wp-multi-network' ),
+			'description' => __( 'Icons used by WP Multi-Network.', 'wp-multi-network' ),
+			'public'      => false,
+		)
+	);
+
+	wp_register_icon(
+		'wp-multi-network/network',
+		array(
+			'label'     => __( 'Network', 'wp-multi-network' ),
+			'file_path' => dirname( __DIR__ ) . '/assets/icons/network.svg',
+		)
+	);
+}
+add_action( 'init', 'wpmn_register_icons' );
+
+/**
+ * Return the admin menu icon.
+ *
+ * WordPress 7.2 and newer can render registered SVG icons in admin menus.
+ * Older versions continue to use the existing Dashicon.
+ *
+ * @since 3.3.0
+ *
+ * @return string Namespaced icon name or Dashicon class.
+ */
+function wpmn_get_menu_icon() {
+	return function_exists( 'wp_is_valid_icon_name' )
+		? 'wp-multi-network/network'
+		: 'dashicons-networking';
+}
+
 if ( ! function_exists( 'wp_should_rescue_orphaned_sites' ) ) :
 	/**
 	 * Checks whether orphaned sites should be rescued.
