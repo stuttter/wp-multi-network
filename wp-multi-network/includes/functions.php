@@ -24,7 +24,7 @@ function wpmn_register_icons() {
 		return;
 	}
 
-	wp_register_icon_collection(
+	$registered = wp_register_icon_collection(
 		'wp-multi-network',
 		array(
 			'label'       => __( 'WP Multi-Network', 'wp-multi-network' ),
@@ -32,6 +32,9 @@ function wpmn_register_icons() {
 			'public'      => false,
 		)
 	);
+	if ( ! $registered ) {
+		return;
+	}
 
 	wp_register_icon(
 		'wp-multi-network/network',
@@ -55,6 +58,8 @@ add_action( 'init', 'wpmn_register_icons' );
  */
 function wpmn_get_menu_icon() {
 	return function_exists( 'wp_is_valid_icon_name' )
+		&& function_exists( 'wp_get_icon' )
+		&& '' !== wp_get_icon( 'wp-multi-network/network' )
 		? 'wp-multi-network/network'
 		: 'dashicons-networking';
 }
